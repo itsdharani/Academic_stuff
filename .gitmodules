@@ -1,9 +1,24 @@
 [submodule "sem5/VDUI"]
 	path = sem5/VDUI
 	url = git@github.com:itsdharani/VDUI_Assignment_Submissions.git
-[submodule "sem5/se/se_lab"]
-	path = sem5/se/se_lab
-	url = git@github.com:itsdharani/PES2UG24CS157_SE_Lab.git
 [submodule "sem5/se_lab"]
 	path = sem5/se_lab
 	url = git@github.com:itsdharani/PES2UG24CS157_SE_Lab.git
+[submodule "sem3/DDCO_lab/mini_project"]
+	path = sem3/DDCO_lab/mini_project
+	url = https://github.com/itsdharani/Parallel_4_point_Convolution.git
+[submodule "sem3/DSA/mini_project"]
+	path = sem3/DSA/mini_project
+	url = https://github.com/itsdharani/Street_Navigation_System.git
+[submodule "sem3/webtech/mini_project"]
+	path = sem3/webtech/mini_project
+	url = https://github.com/itsdharani/Flashcard_App.git
+[submodule "sem5/dbms/mini_project"]
+	path = sem5/dbms/mini_project
+	url = https://github.com/itsdharani/docker-runtime-state-tracker.git
+[submodule "sem5/ml/mini_project"]
+	path = sem5/ml/mini_project
+	url = https://github.com/PixelAlgorithm/ML_miniproject.git
+[submodule "sem5/se_jack"]
+	path = sem5/se_jack
+	url = https://github.com/Chandak06/SE-JF-10.git
