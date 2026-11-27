@@ -1,3 +1,10 @@
 *.png
 *.jpeg
 *.jpg
+__pycache__/
+*.pyc
+metastore_db/
+derby.log
+spark-warehouse/
+.ipynb_checkpoints/
+*.lck

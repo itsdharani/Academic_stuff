@@ -1,0 +1,10 @@
+BOOTSTRAP_SERVERS = [
+    "10.147.19.218:9092",
+    "10.147.19.111:9092",
+]
+
+ORDERS_TOPIC = "orders"
+ORDER_METRICS_TOPIC = "order_metrics"
+
+CONSUMER_GROUP_ID = "food-orders-vm4-consumer1"
+EXPECTED_ORDERS = 62

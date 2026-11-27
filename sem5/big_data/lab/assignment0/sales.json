@@ -1,0 +1,107 @@
+[
+    {
+        "order_id": 1001,
+        "product": "Laptop",
+        "category": "Electronics",
+        "quantity": 1,
+        "price": 55000
+    },
+    {
+        "order_id": 1002,
+        "product": "Mouse",
+        "category": "Electronics",
+        "quantity": 2,
+        "price": 750
+    },
+    {
+        "order_id": 1003,
+        "product": "Keyboard",
+        "category": "Electronics",
+        "quantity": 1,
+        "price": 1150
+    },
+    {
+        "order_id": 1004,
+        "product": "T-Shirt",
+        "category": "Clothing",
+        "quantity": 3,
+        "price": 800
+    },
+    {
+        "order_id": 1005,
+        "product": "Jeans",
+        "category": "Clothing",
+        "quantity": 2,
+        "price": 1400
+    },
+    {
+        "order_id": 1006,
+        "product": "Headphones",
+        "category": "Electronics",
+        "quantity": 2,
+        "price": 2000
+    },
+    {
+        "order_id": 1007,
+        "product": "Shoes",
+        "category": "Footwear",
+        "quantity": 1,
+        "price": 2500
+    },
+    {
+        "order_id": 1008,
+        "product": "T-Shirt",
+        "category": "Clothing",
+        "quantity": 2,
+        "price": 800
+    },
+    {
+        "order_id": 1009,
+        "product": "Notebook",
+        "category": "Stationery",
+        "quantity": 5,
+        "price": 100
+    },
+    {
+        "order_id": 1010,
+        "product": "Pen",
+        "category": "Stationery",
+        "quantity": 10,
+        "price": 20
+    },
+    {
+        "order_id": 1011,
+        "product": "Backpack",
+        "category": "Accessories",
+        "quantity": 1,
+        "price": 1800
+    },
+    {
+        "order_id": 1012,
+        "product": "Shoes",
+        "category": "Footwear",
+        "quantity": 2,
+        "price": 2100
+    },
+    {
+        "order_id": 1013,
+        "product": "Monitor",
+        "category": "Electronics",
+        "quantity": 1,
+        "price": 12000
+    },
+    {
+        "order_id": 1014,
+        "product": "Jacket",
+        "category": "Clothing",
+        "quantity": 1,
+        "price": 3000
+    },
+    {
+        "order_id": 1015,
+        "product": "Watch",
+        "category": "Accessories",
+        "quantity": 2,
+        "price": 2200
+    }
+]

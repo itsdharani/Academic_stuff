@@ -1,0 +1,70 @@
+# BOOT (VM2 starts NameNode, DataNode, worker first)
+hdfs dfs -ls /
+hdfs --daemon start datanode
+/opt/spark/sbin/start-master.sh
+/opt/spark/sbin/start-worker.sh spark://10.147.19.103:7077
+jps
+hdfs dfsadmin -report | grep -E "Live datanodes|Under replicated|Missing blocks"
+# Spark UI: http://10.147.19.103:8080 (2 workers)
+
+# 1. AFTER PHASE 0 (NameNode UI: http://10.147.19.218:9870)
+hdfs dfs -ls -R / | grep -i jsonl
+hdfs fsck <path from above> -files -blocks -locations
+
+# BASELINE: doc 146 PageRank (record it: 0.00176105...)
+cd ~/dse
+bash run.sh tests/run_query.py "SELECT doc_id, pagerank FROM v0_pagerank WHERE doc_id='146'" 2>&1 | grep -v INFO
+bash run.sh tests/run_query.py "SELECT COUNT(*) FROM iceberg_catalog.search.pages" 2>&1 | grep -v INFO
+
+# 2.1 INGEST (Node1 ingests changes.jsonl; expect at least 2 snapshots)
+bash run.sh tests/run_query.py "SELECT snapshot_id, committed_at FROM iceberg_catalog.search.pages.history" 2>&1 | grep -v INFO
+
+# PIPELINE (one at a time, wait for each to finish)
+bash run.sh jobs/pin_snapshot.py --phase phase1
+bash run.sh jobs/build_index.py --phase phase1
+bash run.sh jobs/pagerank.py --phase phase1
+bash run.sh jobs/export.py --phase phase1
+
+# 2.2 INDEX: new doc (expect rows)
+bash run.sh tests/run_query.py "SELECT term, doc_id FROM v1_postings WHERE doc_id='phase1-new-001' LIMIT 5" 2>&1 | grep -v INFO
+
+# 2.3 PAGERANK: deleted doc 1 (expect 0)
+bash run.sh tests/run_query.py "SELECT COUNT(*) AS deleted_doc_ranks FROM v1_pagerank WHERE doc_id='1'" 2>&1 | grep -v INFO
+
+# 2.4 EXPORT (runbook's /serving/vN = /search/exports/vN)
+hdfs dfs -ls /search/exports/v0
+hdfs dfs -ls /search/exports/v1
+hdfs dfs -cat /search/exports/v1/manifest.json
+cat output/meta_phase1.json
+
+# SEND v1 TO VM4
+rm -rf ~/export_out_v1 ~/dse_exports_v1.tar.gz
+mkdir -p ~/export_out_v1
+hdfs dfs -get /search/exports/v1 ~/export_out_v1/
+cd ~/export_out_v1
+tar czf ~/dse_exports_v1.tar.gz v1
+sha256sum ~/dse_exports_v1.tar.gz
+tar tzf ~/dse_exports_v1.tar.gz | grep -E "_READY|manifest.json"
+scp ~/dse_exports_v1.tar.gz <vm4_username>@10.147.19.111:~/
+cd ~/dse
+# tell Atharva the sha256. He runs on VM4:
+#   sha256sum dse_exports_v1.tar.gz
+#   tar xzf dse_exports_v1.tar.gz
+#   sudo mv v1 /serving/
+#   ls /serving/v1/_READY   (then switch to v1)
+
+# 3. SEARCH VERIFICATION (after VM4 serves v1)
+hdfs dfs -test -e /search/exports/v1/_READY; and echo "v1 ready"
+curl -s http://10.147.19.111:8000/health
+curl -s "http://10.147.19.111:8000/search?q=beard&limit=5" | python3 -m json.tool
+curl -s "http://10.147.19.111:8000/search?q=cooking&limit=5" | python3 -m json.tool
+curl -s "http://10.147.19.111:8000/search?q=plant+growth&limit=5"
+
+# 3.1 DOC 94 (expect "Beard (Phase 1)")
+bash run.sh tests/run_query.py "SELECT doc_id, title FROM iceberg_catalog.search.pages WHERE doc_id='94'" 2>&1 | grep -v INFO
+
+# 3.2 DOC 146 RANK (expect higher than baseline)
+bash run.sh tests/run_query.py "SELECT doc_id, pagerank FROM v1_pagerank WHERE doc_id='146'" 2>&1 | grep -v INFO
+
+# 4. IDEMPOTENCY (note count; Node1 reruns ingest; count again; must match)
+bash run.sh tests/run_query.py "SELECT COUNT(*) FROM iceberg_catalog.search.pages" 2>&1 | grep -v INFO
