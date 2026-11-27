@@ -22,3 +22,6 @@
 [submodule "sem5/se_jack"]
 	path = sem5/se_jack
 	url = https://github.com/Chandak06/SE-JF-10.git
+[submodule "sem3/AFLL_mini_project"]
+	path = sem3/AFLL_mini_project
+	url = https://github.com/itsdharani/Syntax_Validation.git
